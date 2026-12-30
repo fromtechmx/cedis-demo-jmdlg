@@ -285,7 +285,7 @@ th{font:700 11px 'Montserrat',sans-serif;color:var(--navytxt);text-transform:upp
 <div class="btns noprint"><button class="btn sm" id="lblPrint">Imprimir</button><button class="btn sm ghost" id="lblClose" style="background:#fff">Cerrar</button></div>
 <p class="note noprint" style="color:#ddd;margin-top:10px">Etiqueta interna con códigos de barras de pedido y guía. La guía oficial de la paquetería externa se genera en su propio sistema.</p></div></div>
 <div id="toast" class="fb" hidden role="status" aria-live="polite"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="JsBarcode.all.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -616,12 +616,12 @@ $('umbral').addEventListener('input',function(){var n=parseFloat($('umbral').val
 /* cámara en vivo */
 var stream=null, det=null, camOn=false, lastCam='', lastCamT=0;
 var FORMATS=['code_128','code_39','ean_13','ean_8','upc_a','upc_e','qr_code','itf','codabar'];
+async function mkDet(){if('BarcodeDetector' in window)return new BarcodeDetector({formats:FORMATS});await loadZX();var Z=ZXing,rd=new Z.MultiFormatReader(),h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.QR_CODE,Z.BarcodeFormat.ITF,Z.BarcodeFormat.CODABAR]);h.set(Z.DecodeHintType.TRY_HARDER,true);rd.setHints(h);var cv=document.createElement('canvas');return {detect:async function(v){if(!v.videoWidth)return [];cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0);try{var r=rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv))));return [{rawValue:r.getText()}]}catch(e){return []}}}}
 async function camOpen(){
-  if(!('BarcodeDetector' in window)){feedback('warn','Este navegador no lee códigos en vivo. Usa "Foto del código" o un lector.');return}
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
     var v=$('video'); v.srcObject=stream; await v.play();
-    det=new BarcodeDetector({formats:FORMATS}); camOn=true; $('camBox').hidden=false; lastMethod='cámara'; camLoop();
+    det=await mkDet(); camOn=true; $('camBox').hidden=false; lastMethod='cámara'; camLoop();
   }catch(e){camClose();feedback('warn','La cámara no está disponible en esta vista. Prueba "Foto del código" o un lector.')}
 }
 function camClose(){camOn=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$('camBox').hidden=true}
@@ -636,7 +636,7 @@ $('camClose').addEventListener('click',camClose);
 document.addEventListener('visibilitychange',function(){if(document.hidden)camClose()});
 
 /* foto del código */
-function loadZX(){return new Promise(function(res,rej){if(window.ZXing)return res();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function loadZX(){return new Promise(function(res,rej){if(window.ZXing)return res();var s=document.createElement('script');s.src='zxing.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function decodeFile(file){
   if('BarcodeDetector' in window){
     var bmp=await createImageBitmap(file), d=new BarcodeDetector({formats:FORMATS}), r=await d.detect(bmp);
