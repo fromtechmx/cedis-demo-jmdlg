@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>/* Tiendas reales (13 sucursales publicadas por LC Designs, Guadalajara, Jal.). Códigos T01–T13 = códigos internos de DEMO, no oficiales. Colonia/CP por confirmar, excepto Pedro Moreno 386. */window.LCT=[{"c": "T01", "n": "Manuel Doblado 54", "d": "Manuel Doblado 54, Guadalajara, Jal.", "tel": "33 3617 6820", "h": "L–S 10:00–19:30"}, {"c": "T02", "n": "Manuel Doblado 78", "d": "Manuel Doblado 78, Guadalajara, Jal.", "tel": "33 3617 5903", "h": "L–S 10:00–19:30"}, {"c": "T03", "n": "Javier Mina 434C", "d": "Javier Mina 434C, Guadalajara, Jal.", "tel": "33 3617 3021", "h": "L–S 10:00–20:00"}, {"c": "T04", "n": "Javier Mina 255D", "d": "Javier Mina 255D, Guadalajara, Jal.", "tel": "33 3617 3043", "h": "L–S 10:00–20:00"}, {"c": "T05", "n": "Hacienda Santiago 2438A", "d": "Hacienda Santiago 2438A, Guadalajara, Jal.", "tel": "33 1393 9892", "h": "L–S 10–20, D 10–16"}, {"c": "T06", "n": "Alcalde 135", "d": "Alcalde 135, Guadalajara, Jal.", "tel": "33 3613 6753", "h": "L–S 10–21, D 10–16"}, {"c": "T07", "n": "Medrano 1511", "d": "Medrano 1511, Guadalajara, Jal.", "tel": "33 3643 3159", "h": "L,M,J,S 10–20; Mi 9–20; V 8–20; D 10–16"}, {"c": "T08", "n": "Hacienda Santiago 15", "d": "Hacienda Santiago 15, Guadalajara, Jal.", "tel": "33 3699 1185", "h": "L–S 10–21, D 10–16"}, {"c": "T09", "n": "Hacienda Santiago 2437B", "d": "Hacienda Santiago 2437B, Guadalajara, Jal.", "tel": "33 2265 4161", "h": "L–S 10–21, D 10–16"}, {"c": "T10", "n": "Calzada Independencia 82", "d": "Calzada Independencia 82, Guadalajara, Jal.", "tel": "33 3617 1021", "h": "L–S 10–20, D 10–16"}, {"c": "T11", "n": "Álvaro Obregón 436", "d": "Álvaro Obregón 436, Guadalajara, Jal.", "tel": "33 2687 1402 / 33 2687 1403", "h": "L–S 10:00–19:30"}, {"c": "T12", "n": "Pedro Moreno 386", "d": "Pedro Moreno 386, Guadalajara, Jal.", "tel": "33 3653 7826", "h": "L–S 10–20 (Col. Centro, CP 44100)"}, {"c": "T13", "n": "Medrano 1515A", "d": "Medrano 1515A, Guadalajara, Jal.", "tel": "33 3248 5561", "h": "igual que Medrano 1511"}];window.lcTienda=function(s){s=String(s||"").toUpperCase();for(var i=0;i<LCT.length;i++){var t=LCT[i];if(s===t.c||s.indexOf(t.c+" ")===0||s.indexOf(t.n.toUpperCase())>=0)return t}return null};window.lcDL=function(id,mode){var d=document.createElement("datalist");d.id=id;LCT.forEach(function(t){var o=document.createElement("option");o.value=mode==="code"?t.c:t.c+" · "+t.n;o.label=t.n;d.appendChild(o)});document.body.appendChild(d)};</script>
+<head><script>window.selChips=function(sel,box){box.textContent='';Array.from(sel.options).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.textContent;b.setAttribute('aria-pressed',o.value===sel.value?'true':'false');b.addEventListener('click',function(){sel.value=o.value;sel.dispatchEvent(new Event('input'));sel.dispatchEvent(new Event('change'));selChips(sel,box)});box.appendChild(b)})};
+window.lcPicker=function(box,input,mode){box.textContent='';LCT.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.c+' · '+t.n;b.dataset.c=t.c;b.addEventListener('click',function(){input.value=mode==='code'?t.c:t.c+' · '+t.n;input.dispatchEvent(new Event('input'));lcMark(box,input)});box.appendChild(b)});lcMark(box,input);if(!input._lcm){input._lcm=1;input.addEventListener('input',function(){lcMark(box,input)})}};
+window.lcMark=function(box,input){var t=lcTienda(input.value);Array.from(box.children).forEach(function(b){b.setAttribute('aria-pressed',t&&t.c===b.dataset.c?'true':'false')})};</script>
+<script>/* Tiendas reales (13 sucursales publicadas por LC Designs, Guadalajara, Jal.). Códigos T01–T13 = códigos internos de DEMO, no oficiales. Colonia/CP por confirmar, excepto Pedro Moreno 386. */window.LCT=[{"c": "T01", "n": "Manuel Doblado 54", "d": "Manuel Doblado 54, Guadalajara, Jal.", "tel": "33 3617 6820", "h": "L–S 10:00–19:30"}, {"c": "T02", "n": "Manuel Doblado 78", "d": "Manuel Doblado 78, Guadalajara, Jal.", "tel": "33 3617 5903", "h": "L–S 10:00–19:30"}, {"c": "T03", "n": "Javier Mina 434C", "d": "Javier Mina 434C, Guadalajara, Jal.", "tel": "33 3617 3021", "h": "L–S 10:00–20:00"}, {"c": "T04", "n": "Javier Mina 255D", "d": "Javier Mina 255D, Guadalajara, Jal.", "tel": "33 3617 3043", "h": "L–S 10:00–20:00"}, {"c": "T05", "n": "Hacienda Santiago 2438A", "d": "Hacienda Santiago 2438A, Guadalajara, Jal.", "tel": "33 1393 9892", "h": "L–S 10–20, D 10–16"}, {"c": "T06", "n": "Alcalde 135", "d": "Alcalde 135, Guadalajara, Jal.", "tel": "33 3613 6753", "h": "L–S 10–21, D 10–16"}, {"c": "T07", "n": "Medrano 1511", "d": "Medrano 1511, Guadalajara, Jal.", "tel": "33 3643 3159", "h": "L,M,J,S 10–20; Mi 9–20; V 8–20; D 10–16"}, {"c": "T08", "n": "Hacienda Santiago 15", "d": "Hacienda Santiago 15, Guadalajara, Jal.", "tel": "33 3699 1185", "h": "L–S 10–21, D 10–16"}, {"c": "T09", "n": "Hacienda Santiago 2437B", "d": "Hacienda Santiago 2437B, Guadalajara, Jal.", "tel": "33 2265 4161", "h": "L–S 10–21, D 10–16"}, {"c": "T10", "n": "Calzada Independencia 82", "d": "Calzada Independencia 82, Guadalajara, Jal.", "tel": "33 3617 1021", "h": "L–S 10–20, D 10–16"}, {"c": "T11", "n": "Álvaro Obregón 436", "d": "Álvaro Obregón 436, Guadalajara, Jal.", "tel": "33 2687 1402 / 33 2687 1403", "h": "L–S 10:00–19:30"}, {"c": "T12", "n": "Pedro Moreno 386", "d": "Pedro Moreno 386, Guadalajara, Jal.", "tel": "33 3653 7826", "h": "L–S 10–20 (Col. Centro, CP 44100)"}, {"c": "T13", "n": "Medrano 1515A", "d": "Medrano 1515A, Guadalajara, Jal.", "tel": "33 3248 5561", "h": "igual que Medrano 1511"}];window.lcTienda=function(s){s=String(s||"").toUpperCase();for(var i=0;i<LCT.length;i++){var t=LCT[i];if(s===t.c||s.indexOf(t.c+" ")===0||s.indexOf(t.n.toUpperCase())>=0)return t}return null};window.lcDL=function(id,mode){var d=document.createElement("datalist");d.id=id;LCT.forEach(function(t){var o=document.createElement("option");o.value=mode==="code"?t.c:t.c+" · "+t.n;o.label=t.n;d.appendChild(o)});document.body.appendChild(d)};</script>
 <script>window.FT4D={use:async function(n){if(n!=='downloads')return null;return{save:async function(o){var t=/\.json$/.test(o.filename)?'application/json':'text/csv';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:t+';charset=utf-8'}));a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},1000)}}}};</script>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +18,22 @@ h1,h2,h3{margin:0;font-weight:700}
 button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>.pk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}</style><style id="lcskin">/* Estilo cercano al sitio lcdesigns.com.mx: negro y blanco, Montserrat en mayúsculas */
+:root{--navy:#000;--blue:#000;--bluesoft:#ECECEC;--navytxt:#000;--lima:#000;--bg:#fff;--card:#fff;--ink:#222;--mut:#666;--line:#E3E3E3}
+@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#222;--mut:#666;--line:#E3E3E3;--ok:#1E7B34;--okbg:#E3F4E7;--warn:#8A5A00;--warnbg:#FFF1D6;--err:#B3261E;--errbg:#FBE4E2;--navytxt:#000;--blue:#000;--bluesoft:#ECECEC}}
+.btn,.chip,button.tab,.sp,.nav button,.b,.c .b{font-family:'Montserrat',Calibri,Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.08em}
+.chip{border-radius:4px!important;border:1px solid #bdbdbd!important;background:#fff;color:#000}
+.chip[aria-pressed=true]{background:#000!important;color:#fff!important;border-color:#000!important}
+.btn:not(.ghost){background:#000!important;border-color:#000!important;color:#fff!important;border-radius:4px}
+.btn.ghost{background:#fff!important;color:#000!important;border:1px solid #000!important}
+.nav button.tab[aria-selected=true]{background:#000!important;color:#fff!important}
+.cobar{background:#000!important;border-bottom:3px solid #fff!important}
+footer{background:#000!important;color:#fff!important}
+input.mini,input,textarea{border-radius:4px}
+.c .b,a.c .b{background:#000!important;color:#fff!important;border-radius:4px}
+header{background:#000!important;border-bottom:1px solid #000!important}
+.pk .chip{padding:9px 12px}
+</style></head>
 <body>
 <div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="jose-manuel-de-leon.png" alt="José Manuel de León Gutiérrez Business Consulting" style="height:30px"><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
 <style>.cobar{background:#1F3A5F;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:3px solid #A8CC00}.cobar a{color:#fff;font:600 12px Montserrat,Arial,sans-serif;text-decoration:none;white-space:nowrap}.cologos{display:flex;align-items:center;gap:14px;min-width:0}.cologos img{display:block;width:auto;max-width:48vw}</style>
@@ -147,9 +165,9 @@ section[id]{scroll-margin-top:118px}
   <div class="opts" id="opts">
     <div id="optEmp">
       <div class="ol">Origen del pedido (entrada)</div><div class="chips" id="chipsOri"></div>
-      <div class="fr" id="rowTO"><input id="tiendaO" class="mini" list="dlC" placeholder="Tienda que lo envía (T01–T13)" autocomplete="off"><button class="btn sm ghost" data-fill="tiendaO" type="button">Escanear</button></div>
+      <div id="rowTO"><div class="pk" id="pkO"></div><div class="fr"><input id="tiendaO" class="mini" placeholder="Tienda que lo envía (T01–T13)" autocomplete="off"><button class="btn sm ghost" data-fill="tiendaO" type="button">Escanear</button></div></div>
       <div class="ol" style="margin-top:12px">Destino (salida)</div><div class="chips" id="chipsDest"></div>
-      <div class="fr" id="rowTD"><input id="tiendaD" class="mini" list="dlC" placeholder="Tienda destino (T01–T13)" autocomplete="off"><button class="btn sm ghost" data-fill="tiendaD" type="button">Escanear</button></div>
+      <div id="rowTD"><div class="pk" id="pkD"></div><div class="fr"><input id="tiendaD" class="mini" placeholder="Tienda destino (T01–T13)" autocomplete="off"><button class="btn sm ghost" data-fill="tiendaD" type="button">Escanear</button></div></div>
       <input id="vale" class="mini" placeholder="No. de vale (opcional)" autocomplete="off">
     </div>
     <div id="optMed"><div class="ol" id="medL"></div><div class="chips" id="chipsMed"></div><input id="otra" class="mini" placeholder="Nombre de la paquetería externa" autocomplete="off" hidden>
@@ -202,7 +220,7 @@ th{font:700 11px 'Montserrat',sans-serif;color:var(--navytxt);text-transform:upp
   <div class="dots" id="byMed" style="margin-bottom:6px"></div>
   <div class="row2"><label class="note" for="umbral">Marcar pendientes con más de</label><input id="umbral" type="number" min="1" step="1"><span class="note">horas (umbral de ejemplo, no es meta)</span></div>
   <h3 class="qh">Embarques en curso (<span id="pendN">0</span>)</h3>
-  <div class="row2" style="margin-top:0"><label class="note" for="ord">Ordenar por</label><select id="ord" style="padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)"><option value="edad">Más antiguos primero</option><option value="destino">Destino (tienda o cliente)</option><option value="tienda">Código de tienda</option><option value="medio">Paquetería externa o medio</option></select></div>
+  <div class="row2" style="margin-top:0"><label class="note" for="ord">Ordenar por</label><div class="chips" id="ordC" style="margin-bottom:6px"></div><select id="ord" hidden style="padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)"><option value="edad">Más antiguos primero</option><option value="destino">Destino (tienda o cliente)</option><option value="tienda">Código de tienda</option><option value="medio">Paquetería externa o medio</option></select></div>
   <div id="pend" class="queue"></div>
 </section>
 
@@ -514,7 +532,7 @@ $('lblClose').addEventListener('click',function(){$('labelView').hidden=true});
 $('lblPrint').addEventListener('click',function(){try{window.print()}catch(e){feedback('warn','No se pudo abrir la impresión aquí. Toma captura de la etiqueta o abre la app en el navegador.')}});
 Array.prototype.forEach.call(document.querySelectorAll('[data-fill]'),function(b){b.addEventListener('click',function(){fillTarget=b.dataset.fill;feedback('warn','Escanea ahora el código para llenar el campo.');$('scan').focus()})});
 ['tiendaO','tiendaD'].forEach(function(i){$(i).addEventListener('input',function(){this.value=this.value.toUpperCase()})});
-$('ord').value=S.orden||'edad';$('ord').addEventListener('change',function(){S.orden=$('ord').value;save();render()});
+$('ord').value=S.orden||'edad';$('ord').addEventListener('change',function(){S.orden=$('ord').value;save();render()});selChips($('ord'),$('ordC'));
 var ERRS=['Destino equivocado','Reexpedición','Devolución'], errMot=null;
 function avgd(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
 function buildReport(){
@@ -714,5 +732,5 @@ render(); codes();
 })();
 try{var _h=document.querySelector('header.top img'),_l=document.getElementById('loginLogo');if(_h&&_l)_l.src=_h.src;}catch(e){}
 </script>
-<script>lcDL("dlC","code")</script></body>
+<script>lcPicker(document.getElementById("pkO"),document.getElementById("tiendaO"),"code");lcPicker(document.getElementById("pkD"),document.getElementById("tiendaD"),"code")</script></body>
 </html>
