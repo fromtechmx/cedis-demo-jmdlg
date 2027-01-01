@@ -162,6 +162,16 @@ section[id]{scroll-margin-top:118px}
 [hidden]{display:none!important}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:560px;margin:0 auto;z-index:40;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 </style>
+<style>
+.sumbar{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:#fafafa;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13px}
+.sumbar span{font-weight:600}
+.hint{font-size:13px;color:var(--mut);margin:0 0 8px}
+.btn.big{width:100%;padding:16px 14px;font-size:14px}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}.more summary{cursor:pointer;font:600 11px 'Montserrat',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);padding:6px 0}
+.more .mini{margin-top:10px}.moreNav{display:grid;gap:8px;margin-top:12px}.moreNav .btn{width:100%;text-align:left}
+.adv{margin:12px 0 0;border:2px solid #000;border-radius:8px;padding:12px;background:#fff}.adv .note{margin:0 0 8px;font-weight:600;color:#000}.adv .btn{width:100%;text-align:left;padding:15px 14px}
+.adv.ok{border-color:#1E7B34;background:#E3F4E7}
+</style>
 <section class="card" id="scanner">
   <ol class="steps" id="steps">
     <li><button class="sp" data-sp="empaque"><i>1</i><b>Empaque</b></button></li><li class="ar" aria-hidden="true">›</li>
@@ -186,24 +196,29 @@ section[id]{scroll-margin-top:118px}
         <input id="uChofer" class="mini" placeholder="Nombre del conductor" autocomplete="off">
         <input id="uDest" class="mini" placeholder="Destino (colonia o ciudad)" autocomplete="off"></div>
       <div class="btns" style="margin-top:8px"><button class="btn sm ghost" id="sinGuia" hidden>Este envío no lleva guía de paquetería externa</button></div></div>
-    <input id="nota" class="mini" style="margin-top:0" placeholder="Observaciones (opcional)" autocomplete="off">
   </div>
-  <div class="adv" id="adv"></div>
-  <div class="btns">
-    <button class="btn sm" id="camBtn">Escanear con cámara</button>
-    <button class="btn sm ghost" id="photoBtn">Foto del código</button>
-    <button class="btn sm" id="printBtn" hidden>Imprimir guía</button>
-    <button class="btn sm ghost" id="evBtn">Foto de evidencia</button>
-    <button class="btn sm ghost" id="failBtn">Falló la lectura</button>
-    <button class="btn sm ghost" id="cancelBtn" hidden>Cancelar pedido en curso</button>
-    <input type="file" id="photo" accept="image/*" capture="environment" hidden>
-    <input type="file" id="evfile" accept="image/*" capture="environment" hidden>
-  </div>
+  <div class="adv" id="adv" hidden></div>
+  <div class="sumbar" id="sum" hidden><span id="sumT"></span><button type="button" class="btn sm ghost" id="sumB"></button></div>
+  <div class="hint" id="hint"></div>
+  <div class="btns" id="scanBtns"><button class="btn big" id="camBtn">Escanear con cámara</button></div>
+  <div class="btns"><button class="btn sm ghost" id="cancelBtn" hidden>Cancelar pedido en curso</button></div>
   <div class="cam" id="camBox" hidden>
     <video id="video" playsinline muted></video>
     <div class="btns"><button class="btn sm ghost" id="camClose">Cerrar cámara</button></div>
   </div>
   <div class="fb" id="fb" hidden></div>
+  <details class="more" id="more"><summary>Más opciones</summary>
+    <div class="btns">
+      <button class="btn sm ghost" id="photoBtn">Foto del código (si la cámara en vivo no lo lee)</button>
+      <button class="btn sm" id="printBtn" hidden>Imprimir guía</button>
+      <button class="btn sm ghost" id="evBtn">Foto de evidencia</button>
+      <button class="btn sm ghost" id="failBtn">Falló la lectura</button>
+    <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+    <input type="file" id="evfile" accept="image/*" capture="environment" hidden>
+    </div>
+    <input id="nota" class="mini" placeholder="Observaciones de este registro (opcional)" autocomplete="off">
+    <div class="moreNav" id="moreNav"></div>
+  </details>
   <p class="note" style="margin:10px 0 0">Un lector Bluetooth o USB funciona como teclado: escribe el código y manda Enter. La app marca cada escaneo con hora y con la persona que entró. Un paso no avanza si el anterior no se escaneó.</p>
 </section>
 <section class="card" id="curso">
@@ -397,7 +412,8 @@ function handleScan(raw,metodo){
   save(); render();
 }
 
-function setTab(t,pedido){reasigPed=reasigOld=reasigMot=null;if(t==='salida'&&tab!=='salida')S.medioSal=null;tab=t;tmpPedido=pedido||null;nextSug=null;tanda=0;$('fb').hidden=true;render();$('scan').focus();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+var cfgOpen=false;
+function setTab(t,pedido){cfgOpen=false;reasigPed=reasigOld=reasigMot=null;if(t==='salida'&&tab!=='salida')S.medioSal=null;tab=t;tmpPedido=pedido||null;nextSug=null;tanda=0;$('fb').hidden=true;render();$('scan').focus();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
 
 function render(){
   var n={empaque:1,guia:2,salida:3}[tab];
@@ -440,12 +456,51 @@ function pasoInfo(){
   var box=$('subs');box.textContent='';var cur=false;
   st.forEach(function(x,i){var li=document.createElement('li'),ic=document.createElement('i'),t=document.createElement('span');
     var cls=x[1]?'done':(!cur?'cur':'');if(!x[1]&&!cur)cur=true;li.className=cls;ic.textContent=x[1]?'✓':String(i+1);t.textContent=x[0];li.appendChild(ic);li.appendChild(t);box.appendChild(li)});
-  var adv=$('adv');adv.textContent='';
-  var ped=(tab==='empaque'&&nextSug&&nextSug.tab==='guia')?nextSug.pedido:null;var mk=function(msg,txt,to){var n=document.createElement('p');n.className='note';n.textContent=msg;adv.appendChild(n);var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=txt;b.addEventListener('click',function(){setTab(to,ped)});adv.appendChild(b)};
-  if(tab==='empaque'){if(sg)mk('Puedes empacar varios pedidos seguidos. Cuando termines:','Terminé de empacar · Ir al paso 2: Guía ('+sg+' por asignar) →','guia');}
-  else if(tab==='guia'){if(ls)mk('Cuando ya pegaste las guías que tocaban:','Ir al paso 3: Salida ('+ls+' listos para enviar) →','salida');mk('¿Faltan pedidos por empacar?','← Volver al paso 1: Empaque','empaque')}
-  else{mk('Terminaste la salida. Para el siguiente pedido:','← Volver al paso 1: Empaque','empaque')}
-  var rb=document.createElement('button');rb.type='button';rb.className='btn ghost';rb.textContent='Al terminar el día: ver el reporte →';rb.addEventListener('click',function(){var t=document.getElementById('rep');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});adv.appendChild(rb);
+  var adv=$('adv'),mn=$('moreNav');adv.textContent='';mn.textContent='';adv.hidden=true;adv.className='adv';
+  var ped=(tab==='empaque'&&nextSug&&nextSug.tab==='guia')?nextSug.pedido:null;
+  var prim=function(msg,txt,to,ok){adv.hidden=false;if(ok)adv.className='adv ok';var n=document.createElement('p');n.className='note';n.textContent=msg;adv.appendChild(n);var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=txt;b.addEventListener('click',function(){setTab(to,ped)});adv.appendChild(b)};
+  var sec=function(txt,fn){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=txt;b.addEventListener('click',fn);mn.appendChild(b)};
+  var just=lastEv&&(Date.now()-lastEv.ts<600000)?lastEv.estado:'';
+  if(tab==='empaque'){
+    if(sg)prim((just==='empacado'?'Pedido empacado ✓. ':'')+'Siguiente acción: si ya no vas a empacar más, pasa a poner guías.','Ya terminé de empacar → Paso 2: Guía ('+sg+' por asignar)','guia',just==='empacado');
+    else if(just==='empacado')prim('Pedido empacado ✓. Escanea el siguiente pedido arriba.','','empaque',true),adv.querySelector('.btn').remove();
+  }else if(tab==='guia'){
+    if(!tmpPedido){
+      if(ls)prim((just==='con guía'?'Guía registrada ✓. ':'')+'Siguiente acción: escanea otro pedido con guía, o si ya terminaste pasa a la salida.','Ya pegué todas las guías → Paso 3: Salida ('+ls+' listos para enviar)','salida',just==='con guía');
+      else if(!sg)prim('No hay pedidos esperando guía.','← Volver al paso 1: Empaque','empaque',false);
+    }
+    sec('← Volver al paso 1: Empaque',function(){setTab('empaque')});
+  }else{
+    if(!ls)prim((just==='enviado'?'Salida registrada ✓. ':'')+'No quedan paquetes listos para salir.','← Volver al paso 1: Empaque','empaque',just==='enviado');
+    sec('← Volver al paso 1: Empaque',function(){setTab('empaque')});
+  }
+  sec('Al terminar el día: ver el reporte →',function(){var t=document.getElementById('rep');if(t){$('more').open=false;t.scrollIntoView({behavior:'smooth',block:'start'})}});
+  guided();
+}
+
+function guided(){
+  var isE=tab==='empaque',isG=tab==='guia',isS=tab==='salida';
+  var tO=norm($('tiendaO').value),tD=norm($('tiendaD').value);
+  var inc=isE?((S.origen==='Tienda'&&!tO)||(S.destino==='Tienda'&&!tD)):isG?(!S.medio||(tmpPedido&&(S.medio==='Uber'||S.medio==='Otra paquetería externa'))):false;
+  var open=inc||cfgOpen;
+  $('opts').hidden=!open;
+  var sm=$('sum'),txt;
+  if(isE)txt='Origen: '+S.origen+(tO?' '+tO:'')+' → Destino: '+S.destino+(tD?' '+tD:'');
+  else if(isG)txt='Medio: '+(S.medio||'sin elegir');
+  else txt='Quién recoge: '+(S.medioSal||'cualquiera');
+  $('sumT').textContent=txt;
+  sm.hidden=inc;
+  $('sumB').textContent=open?'Listo ✓':(isS?'Elegir':'Cambiar');
+  $('sumB').onclick=function(){cfgOpen=!cfgOpen;render()};
+  var scanOk=!inc;
+  $('scanBtns').hidden=!scanOk;
+  $('hint').hidden=!scanOk;
+  $('camBtn').textContent=isE?'Escanear el pedido con la cámara':(isG&&!tmpPedido?'Escanear el pedido con la cámara':'Escanear la guía con la cámara');
+  $('hint').textContent='Escribe o escanea el código en la barra ESCANEAR de arriba (Enter para registrar), o toca el botón.';
+  if(inc){
+    $('step').textContent=isE?'Primero escribe el código de la tienda':(!S.medio?'Primero elige la paquetería o el medio':'Llena los datos de la entrega');
+    $('stepH').textContent=isE?'Usa los botones de tienda o escribe el código (T01–T13).':(!S.medio?'Toca una opción. Después te pediré escanear el pedido.':'Completa los campos de abajo y luego escanea la guía.');
+  }
 }
 
 function renderKpis(){
