@@ -7,7 +7,7 @@ window.lcMark=function(box,input){var t=lcTienda(input.value);Array.from(box.chi
 <script>window.FT4D={use:async function(n){if(n!=='downloads')return null;return{save:async function(o){var t=/\.json$/.test(o.filename)?'application/json':'text/csv';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:t+';charset=utf-8'}));a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},1000)}}}};</script>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrega y movilidad · prototipo de hoja de ruta</title>
+<title>Entrega y movilidad · prototipo de hoja de ruta</title><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Prototipo para LC DESIGNS"><meta property="og:title" content="Prototipo para LC DESIGNS · Entrega y movilidad · prototipo de hoja de ruta"><meta property="og:description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D."><meta property="og:url" content="https://fromtechmx.github.io/cedis-demo-jmdlg/entrega.html"><meta property="og:image" content="https://fromtechmx.github.io/cedis-demo-jmdlg/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arregla Finanzas · Prototipo para LC DESIGNS · Powered by FROM TECH 4D"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--navy:#0C2438;--blue:#77B6D6;--bluesoft:#BBDAEA;--bg:#fff;--card:#fff;--ink:#2B2B2B;--mut:#6B6B6B;--line:#E5E5E5;--ok:#1E7B34;--okbg:#E3F4E7;--warn:#8A5A00;--warnbg:#FFF1D6;--err:#B3261E;--errbg:#FBE4E2;--navytxt:#0C2438}
@@ -124,9 +124,16 @@ input.mini,input,textarea{border-radius:4px}
 .c .b,a.c .b{background:#000!important;color:#fff!important;border-radius:4px}
 header{background:#000!important;border-bottom:1px solid #000!important}
 .pk .chip{padding:9px 12px}
+</style><style id="lcguide">.subs{list-style:none;margin:0 0 12px;padding:10px 12px;border:1px solid #E3E3E3;border-radius:6px;display:grid;gap:6px;background:#fafafa}
+.subs li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#666}
+.subs li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px 'Montserrat',sans-serif;font-style:normal;border:1px solid #bbb;background:#fff;color:#666}
+.subs li.done{color:#222}.subs li.done i{background:#1E7B34;border-color:#1E7B34;color:#fff}
+.subs li.cur{color:#000;font-weight:700}.subs li.cur i{background:#000;border-color:#000;color:#fff}
+.adv{margin:0 0 12px;display:grid;gap:8px}.adv .btn{width:100%;text-align:left}
+.lcflash{box-shadow:0 0 0 4px rgba(0,0,0,.35)!important;border-radius:6px;transition:box-shadow .3s}
 </style></head>
 <body>
-<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="jose-manuel-de-leon.png" alt="José Manuel de León Gutiérrez Business Consulting" style="height:30px"><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
+<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="arregla-finanzas.png" alt="Arregla Finanzas.com" style="height:30px;background:#fff;border-radius:3px;padding:1px 3px"><span style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.85">Powered by</span><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
 <style>.cobar{background:#1F3A5F;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:3px solid #A8CC00}.cobar a{color:#fff;font:600 12px Montserrat,Arial,sans-serif;text-decoration:none;white-space:nowrap}.cologos{display:flex;align-items:center;gap:14px;min-width:0}.cologos img{display:block;width:auto;max-width:48vw}</style>
 
 <header class="top">
@@ -139,9 +146,9 @@ header{background:#000!important;border-bottom:1px solid #000!important}
     <button class="tab" role="tab" data-tab="precarga" aria-selected="true">1 · Pre-carga</button>
     <button class="tab" role="tab" data-tab="ruta" aria-selected="false">2 · Ruta</button>
     <span class="sep"></span>
-    <button data-go="kpi">Indicadores</button>
-    <button data-go="rep">Reportes</button>
     <button data-go="reg">Registro</button>
+    <button data-go="rep">Reportes</button>
+    <button data-go="kpi">Indicadores</button>
     <button data-go="pruebas">Pruebas</button>
   </div></nav>
 </header>
@@ -174,6 +181,8 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
   <div class="sbar"><span class="ol" style="margin:0">Unidad</span><div class="chips" id="chipsU"></div></div>
   <ol class="steps" id="steps"></ol>
   <div class="instr"><div class="k" id="iK"></div><div class="t" id="iT"></div><div class="hh" id="iH"></div></div>
+  <ol class="subs" id="subs"></ol>
+  <div class="adv" id="adv"></div>
   <div id="fb" class="fb" hidden></div>
   <div class="btns" style="margin-top:0"><button class="btn sm ghost" id="camBtn" type="button">Cámara</button><button class="btn sm ghost" id="photoBtn" type="button">Foto del código</button></div>
   <input type="file" id="photo" accept="image/*" capture="environment" hidden>
@@ -202,19 +211,6 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
     <div class="btns"><button class="btn ghost" id="goReg" type="button">Registrar regreso al CEDIS</button></div>
   </div>
 </section>
-
-<section class="card" id="kpi">
-  <h2>Indicadores del día</h2>
-  <div class="tiles" id="tiles"></div>
-  <div style="overflow-x:auto;margin-top:10px"><table class="t" id="tbU"></table></div>
-  <p class="note" style="margin:8px 0 0">Metas de la minuta del Punto 7: entregas a tiempo ≥ 90% y fallidas ≤ 5%. Las demás se miden primero, sin meta, y de ahí se fijan. Kilómetros fuera de ruta y costo por entrega no se miden en este prototipo.</p>
-</section>
-<section class="card" id="rep">
-  <h2>Reporte</h2>
-  <pre class="rep" id="repTxt"></pre>
-  <div class="btns"><button class="btn sm" id="repCopy" type="button">Copiar reporte</button><button class="btn sm ghost" id="csv" type="button">Exportar CSV</button></div>
-  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px"></textarea><div class="btns"><button class="btn sm" id="csvCopy" type="button">Copiar CSV</button></div></div>
-</section>
 <section class="card" id="reg">
   <h2>Registro</h2>
   <div id="regList" class="queue"></div>
@@ -223,6 +219,19 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
   <div class="btns"><button class="btn sm" id="bkGet" type="button">Descargar respaldo</button><button class="btn sm ghost" id="bkPut" type="button">Restaurar respaldo</button></div>
   <div id="bkBox" hidden style="margin-top:10px"><textarea id="bkText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px" aria-label="Texto del respaldo"></textarea><div class="btns"><button class="btn sm" id="bkApply" type="button">Restaurar (solo agrega lo que falta)</button></div></div>
   <div id="corr" style="margin-top:12px" hidden><h3 style="margin:0 0 6px;font:600 14px 'Montserrat',sans-serif;color:var(--navytxt)">Correcciones con Deshacer</h3><div id="corrL" class="note"></div></div>
+</section>
+
+<section class="card" id="rep">
+  <h2>Reporte</h2>
+  <pre class="rep" id="repTxt"></pre>
+  <div class="btns"><button class="btn sm" id="repCopy" type="button">Copiar reporte</button><button class="btn sm ghost" id="csv" type="button">Exportar CSV</button></div>
+  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px"></textarea><div class="btns"><button class="btn sm" id="csvCopy" type="button">Copiar CSV</button></div></div>
+</section>
+<section class="card" id="kpi">
+  <h2>Indicadores del día</h2>
+  <div class="tiles" id="tiles"></div>
+  <div style="overflow-x:auto;margin-top:10px"><table class="t" id="tbU"></table></div>
+  <p class="note" style="margin:8px 0 0">Metas de la minuta del Punto 7: entregas a tiempo ≥ 90% y fallidas ≤ 5%. Las demás se miden primero, sin meta, y de ahí se fijan. Kilómetros fuera de ruta y costo por entrega no se miden en este prototipo.</p>
 </section>
 <section class="card" id="pruebas">
   <h2>Pruebas</h2>
@@ -280,7 +289,7 @@ function routes(){
     if(!r){r=R[e.ruta]={id:e.ruta,unidad:e.unidad,paradas:{},pn:[],ped:{},t0:e.ts,demo:!!e.demo,pruebas:{}};out.push(r)}
     var P=function(n){var p=r.paradas[n];if(!p){p=r.paradas[n]={name:n,vini:'',vfin:'',ll:null,fin:null};r.pn.push(n)}return p};
     var q,p;
-    if(e.tipo==='parada'){p=P(e.parada);p.vini=e.vini||'';p.vfin=e.vfin||'';p.prio=e.prio||2;p.tipo=e.tipo||''}
+    if(e.tipo==='parada'){p=P(e.parada);p.vini=e.vini||'';p.vfin=e.vfin||'';p.prio=e.prio||2;p.tpar=e.tpar||''}
     else if(e.tipo==='orden'){r.orden=e.orden}
     else if(e.tipo==='cargado'){P(e.parada);r.ped[e.pedido]={pedido:e.pedido,parada:e.parada,estado:'cargado'}}
     else if(e.tipo==='precarga'){r.pre={ts:e.ts,carga:e.carga,ok:e.ok,total:e.total}}
@@ -343,7 +352,7 @@ function addStop(){
   if(r&&r.paradas[n]){parSel=n;feedback('warn','Esa parada ya existe; quedó seleccionada.');render();return}
   var ini=$('pIni').value,fin=$('pFin').value;
   if(ini&&fin&&hmToMin(fin)<hmToMin(ini)){feedback('warn','La ventana termina antes de empezar.');return}
-  var tt=lcTienda(n);if(tt)n=tt.c+' · '+tt.n;addEvent('parada',{parada:n,vini:ini,vfin:fin,prio:prioSel,tipo:TIPOS[tt?(tipoSel===2?0:tipoSel):2]}); parSel=n; $('pName').value='';lcMark($('pkT'),$('pName'));$('pIni').value='';$('pFin').value='';
+  var tt=lcTienda(n);if(tt)n=tt.c+' · '+tt.n;addEvent('parada',{parada:n,vini:ini,vfin:fin,prio:prioSel,tpar:TIPOS[tt?(tipoSel===2?0:tipoSel):2]}); parSel=n; $('pName').value='';lcMark($('pkT'),$('pName'));$('pIni').value='';$('pFin').value='';
   feedback('ok','Parada agregada: '+n); render();
 }
 $('pAdd').addEventListener('click',addStop);
@@ -362,10 +371,10 @@ function renderOrden(r){
   var box=$('ordList');box.textContent='';var ok=r&&r.pn.length>0;$('orden').hidden=!ok;if(!ok)return;
   var lock=!!r.salida;$('ordV').disabled=lock;$('ordP').disabled=lock;
   r.pn.forEach(function(n,i){var p=r.paradas[n],row=el('div',null,'pr');
-    var t=el('span',null,'');t.appendChild(el('b',(i+1)+' · '+n));var tn=lcTienda(n);if(tn||p.tipo)t.appendChild(el('span',' · '+(p.tipo||'')+(tn?' · '+tn.d:''),'note'));t.appendChild(el('span',' · '+((p.vini||p.vfin)?(p.vini||'—')+' a '+(p.vfin||'—'):'sin ventana')+' · '+cargados(r,n).length+' paq.','note'));row.appendChild(t);
+    var t=el('span',null,'');t.appendChild(el('b',(i+1)+' · '+n));var tn=lcTienda(n);if(tn||p.tpar)t.appendChild(el('span',' · '+(p.tpar||'')+(tn?' · '+tn.d:''),'note'));t.appendChild(el('span',' · '+((p.vini||p.vfin)?(p.vini||'—')+' a '+(p.vfin||'—'):'sin ventana')+' · '+cargados(r,n).length+' paq.','note'));row.appendChild(t);
     var ac=el('span',null,'');ac.style.cssText='display:flex;gap:4px;flex:none';
     var pb=el('button',PRIO[p.prio||2],'chip');pb.type='button';pb.disabled=lock;pb.style.padding='4px 8px';pb.setAttribute('aria-label','Prioridad de '+n+': '+PRIO[p.prio||2]+'. Tocar para cambiar');
-    pb.addEventListener('click',function(){var nx=(p.prio||2)%3+1;addEvent('parada',{parada:n,vini:p.vini,vfin:p.vfin,prio:nx,tipo:p.tipo});render()});
+    pb.addEventListener('click',function(){var nx=(p.prio||2)%3+1;addEvent('parada',{parada:n,vini:p.vini,vfin:p.vfin,prio:nx,tpar:p.tpar});render()});
     var up=el('button','↑','chip'),dn=el('button','↓','chip');[up,dn].forEach(function(x){x.type='button';x.disabled=lock;x.style.padding='4px 10px'});up.setAttribute('aria-label','Subir '+n);dn.setAttribute('aria-label','Bajar '+n);
     up.disabled=lock||i===0;dn.disabled=lock||i===r.pn.length-1;
     var mv=function(d){var a=r.pn.slice(),x=a[i];a[i]=a[i+d];a[i+d]=x;aplicarOrden(a,'manual')};
@@ -441,6 +450,23 @@ $('viewer').addEventListener('click',function(e){if(e.target===$('viewer'))$('vc
 /* pintar */
 function chipSet(box,list,curv,onPick){box.textContent='';list.forEach(function(m){var b=el('button',m,'chip');b.type='button';b.setAttribute('aria-pressed',m===curv?'true':'false');b.addEventListener('click',function(){onPick(m)});box.appendChild(b)})}
 function phase(r){if(!r||!r.pre)return 0;if(!r.salida)return 1;return pend(r).length?2:3}
+function lcGo(t){if(typeof t==='string')t=document.querySelector(t);if(!t)return;try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}if(t.focus&&!t.disabled&&/^(INPUT|BUTTON|TEXTAREA|SELECT)$/.test(t.tagName)){try{t.focus({preventScroll:true})}catch(e){}}t.classList.add('lcflash');setTimeout(function(){t.classList.remove('lcflash')},1800)}
+function lcGuide(items,tgts,foot){var box=$('subs');box.textContent='';var cur=-1;
+  items.forEach(function(x,i){var li=document.createElement('li'),ic=document.createElement('i'),t=document.createElement('span');var c=x[1]?'done':(cur<0?'cur':'');if(!x[1]&&cur<0)cur=i;li.className=c;ic.textContent=x[1]?'✓':String(i+1);t.textContent=x[0];li.appendChild(ic);li.appendChild(t);box.appendChild(li)});
+  var adv=$('adv');adv.textContent='';
+  if(cur>=0&&tgts[cur]){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Siguiente: '+items[cur][0].replace(/^\(Opcional\)\s*/,'')+' →';b.addEventListener('click',function(){var g=tgts[cur];if(typeof g==='function')g();else lcGo(g)});adv.appendChild(b)}
+  (foot||[]).forEach(function(f){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=f[0];b.addEventListener('click',f[1]);adv.appendChild(b)})}
+function guia(){var r=cur(),ph=phase(r),it,tg,rep=[['Reporte del día (al terminar) →',function(){lcGo('#rep')}]];
+  if(ph===0){var np=r?r.pn.length:0,nc=r?cargados(r).length:0,ord=np<2||!!(r&&r.orden),ck=r?(chkState[r.id]||[]):[],okc=!!r&&CHECK.every(function(_,i){return ck[i]})&&String($('carga').value||'')!=='';
+    it=[['Agrega las paradas de la ruta (tienda o cliente)',np>0],['Escanea los paquetes de cada parada',nc>0],['Ordena las paradas (por ventana o prioridad)',ord&&np>0],['Marca el checklist y anota la capacidad usada',okc],['Cierra la pre-carga',false]];
+    tg=['#pName','#scan','#ordV','#chk','#carga','#preClose']}
+  else if(ph===1){it=[['Pre-carga cerrada',true],['Registra la salida de la unidad',false]];tg=['','#goSal']}
+  else if(ph===2){var x=enSitio(r);
+    if(x){it=[['Llegaste a '+x,true],['Escanea cada paquete que entregas',pend(r,x).length===0],['Toma la foto o la firma de entrega',!!r.pruebas[x]],['Toca «Terminar parada»',false]];tg=['','#scan','#stops','#stops']}
+    else{var nx=r.pn.filter(function(n){var p=r.paradas[n];return !p.fin&&pend(r,n).length})[0];it=[['Toca «Llegué» en '+(nx||'la parada'),false]];tg=['#stops']}}
+  else{it=[['Entregas resueltas',true],['Registra el regreso al CEDIS',false]];tg=['','#goReg']}
+  lcGuide(it,tg,rep)}
+document.addEventListener('input',function(){try{guia()}catch(e){}});document.addEventListener('change',function(){try{guia()}catch(e){}});
 function render(){
   chipSet($('chipsU'),UNIDADES,S.unidad,function(m){S.unidad=m;parSel=null;failFor=null;save();render()});
   var r=cur(), ph=phase(r);
@@ -455,7 +481,7 @@ function render(){
   $('iK').textContent=k;$('iT').textContent=t;$('iH').textContent=h;
   $('pPre').hidden=(tab!=='precarga');$('pRuta').hidden=(tab!=='ruta');
   if(tab==='precarga')renderPre(r); else renderRuta(r);
-  renderKpis();renderRep();renderLog();showUser();bkInfo();
+  guia();renderKpis();renderRep();renderLog();showUser();bkInfo();
 }
 function renderPre(r){
   var names=r?r.pn:[]; if(parSel&&names.indexOf(parSel)<0)parSel=null; if(!parSel&&names.length===1)parSel=names[0];
@@ -479,7 +505,7 @@ function renderRuta(r){
   r.pn.forEach(function(n){
     var p=r.paradas[n],ps=cargados(r,n); if(!ps.length&&!p.ll)return;
     var ent=ps.filter(function(x){return x.estado==='entregado'}).length,fal=ps.filter(function(x){return x.estado==='fallida'}).length,pe=ps.length-ent-fal;
-    var c=el('div',null,'stop'+(on===n?' on':'')),hd=el('div',null,'top2');hd.appendChild(el('h3',(r.pn.indexOf(n)+1)+' · '+n));var tn2=lcTienda(n);if(tn2){var ad=el('div',tn2.d+' · Tel. '+tn2.tel+' · '+tn2.h+(p.tipo?' · '+p.tipo:''),'note');ad.style.margin='0 0 6px';c.appendChild(ad)}
+    var c=el('div',null,'stop'+(on===n?' on':'')),hd=el('div',null,'top2');hd.appendChild(el('h3',(r.pn.indexOf(n)+1)+' · '+n));var tn2=lcTienda(n);if(tn2){var ad=el('div',tn2.d+' · Tel. '+tn2.tel+' · '+tn2.h+(p.tpar?' · '+p.tpar:''),'note');ad.style.margin='0 0 6px';c.appendChild(ad)}
     var est=p.fin?'Terminada':(p.ll?'En sitio desde '+hhmm(p.ll):'Pendiente');hd.appendChild(el('span',est,'st'+(p.fin?' done':'')));c.appendChild(hd);
     c.appendChild(el('div','Ventana '+((p.vini||p.vfin)?(p.vini||'—')+' a '+(p.vfin||'—'):'sin definir')+' · '+ps.length+' paquetes: '+ent+' entregados, '+fal+' no entregados, '+pe+' por entregar','note'));
     ps.forEach(function(x){var row=el('div',null,'pr');row.appendChild(el('b',x.pedido));row.appendChild(el('span',x.estado==='entregado'?'Entregado '+hhmm(x.te)+(x.recibe?' · recibió '+x.recibe:''):x.estado==='fallida'?'No entregado · '+x.motivo:'Por entregar'));c.appendChild(row)});
@@ -631,7 +657,7 @@ $('demo').addEventListener('click',function(){
   var now=Date.now(),base=now-7*3600000,min=60000,ev=S.events;
   function mk(rid,u,ts,tipo,x,us){ev.push(Object.assign({id:'d'+ev.length+Math.floor(Math.random()*1e5),ts:ts,tipo:tipo,unidad:u,ruta:rid,usuario:us,metodo:'demo',demo:true},x||{}))}
   function route(rid,u,tPre,tSal,stops,tReg,us){
-    var n=0;stops.forEach(function(s,i){mk(rid,u,tPre-90*min+i*1000,'parada',{parada:s.n,vini:s.vi,vfin:s.vf,tipo:s.tp||'Cliente'},us);for(var k=0;k<s.c;k++){n++;mk(rid,u,tPre-60*min+n*40000,'cargado',{pedido:'DEMO-P'+s.id+k,parada:s.n},us)}});
+    var n=0;stops.forEach(function(s,i){mk(rid,u,tPre-90*min+i*1000,'parada',{parada:s.n,vini:s.vi,vfin:s.vf,tpar:s.tp||'Cliente'},us);for(var k=0;k<s.c;k++){n++;mk(rid,u,tPre-60*min+n*40000,'cargado',{pedido:'DEMO-P'+s.id+k,parada:s.n},us)}});
     mk(rid,u,tPre,'precarga',{carga:u==='Unidad 1'?85:70,ok:5,total:5},us);mk(rid,u,tSal,'salida',{},us);
     stops.forEach(function(s,i){if(s.ll==null)return;var tl=tSal+s.ll*min;mk(rid,u,tl,'llegada',{parada:s.n},'Chofer '+(u==='Unidad 1'?'A':'B'));
       for(var k=0;k<s.c;k++){var tt=tl+(3+k*3)*min;if(s.fail&&k===s.c-1)mk(rid,u,tt,'fallida',{pedido:'DEMO-P'+s.id+k,parada:s.n,motivo:'Nadie recibe'},'Chofer '+(u==='Unidad 1'?'A':'B'));else mk(rid,u,tt,'entregado',{pedido:'DEMO-P'+s.id+k,parada:s.n,recibe:'Encargado'},'Chofer '+(u==='Unidad 1'?'A':'B'))}

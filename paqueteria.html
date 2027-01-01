@@ -7,7 +7,7 @@ window.lcMark=function(box,input){var t=lcTienda(input.value);Array.from(box.chi
 <script>window.FT4D={use:async function(n){if(n!=='downloads')return null;return{save:async function(o){var t=/\.json$/.test(o.filename)?'application/json':'text/csv';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:t+';charset=utf-8'}));a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},1000)}}}};</script>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Área de Paquetería · prototipo de escaneo</title>
+<title>Área de Paquetería · prototipo de escaneo</title><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Prototipo para LC DESIGNS"><meta property="og:title" content="Prototipo para LC DESIGNS · Área de Paquetería · prototipo de escaneo"><meta property="og:description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D."><meta property="og:url" content="https://fromtechmx.github.io/cedis-demo-jmdlg/paqueteria.html"><meta property="og:image" content="https://fromtechmx.github.io/cedis-demo-jmdlg/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arregla Finanzas · Prototipo para LC DESIGNS · Powered by FROM TECH 4D"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--navy:#0C2438;--blue:#77B6D6;--bluesoft:#BBDAEA;--bg:#fff;--card:#fff;--ink:#2B2B2B;--mut:#6B6B6B;--line:#E5E5E5;--ok:#1E7B34;--okbg:#E3F4E7;--warn:#8A5A00;--warnbg:#FFF1D6;--err:#B3261E;--errbg:#FBE4E2;--navytxt:#0C2438}
@@ -35,7 +35,7 @@ header{background:#000!important;border-bottom:1px solid #000!important}
 .pk .chip{padding:9px 12px}
 </style></head>
 <body>
-<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="jose-manuel-de-leon.png" alt="José Manuel de León Gutiérrez Business Consulting" style="height:30px"><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
+<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="arregla-finanzas.png" alt="Arregla Finanzas.com" style="height:30px;background:#fff;border-radius:3px;padding:1px 3px"><span style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.85">Powered by</span><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
 <style>.cobar{background:#1F3A5F;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:3px solid #A8CC00}.cobar a{color:#fff;font:600 12px Montserrat,Arial,sans-serif;text-decoration:none;white-space:nowrap}.cologos{display:flex;align-items:center;gap:14px;min-width:0}.cologos img{display:block;width:auto;max-width:48vw}</style>
 
 
@@ -83,10 +83,11 @@ section[id]{scroll-margin-top:118px}
     <button class="tab" role="tab" data-tab="guia" aria-selected="false">2 · Guía</button>
     <button class="tab" role="tab" data-tab="salida" aria-selected="false">3 · Salida</button>
     <span class="sep"></span>
-    <button data-go="kpi">Indicadores</button>
-    <button data-go="rep">Reportes</button>
-    <button data-go="meas">Medición</button>
+    <button data-go="curso">Pendientes de hoy</button>
     <button data-go="reg">Registro</button>
+    <button data-go="rep">Reportes</button>
+    <button data-go="kpi">Indicadores</button>
+    <button data-go="meas">Medición</button>
     <button data-go="pruebas">Pruebas</button>
   </div></nav>
 </header>
@@ -126,6 +127,14 @@ section[id]{scroll-margin-top:118px}
 .gh{font:700 11px 'Montserrat',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:6px 0 0}
 @media print{body *{visibility:hidden}#labelView,#labelView *{visibility:visible}#labelView{position:absolute;background:#fff;padding:0}.noprint{display:none!important}}
 .thumb{width:36px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line);cursor:pointer;display:block}
+.subs{list-style:none;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;display:grid;gap:6px;background:#fafafa}
+.subs li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mut)}
+.subs li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px 'Montserrat',sans-serif;font-style:normal;border:1px solid #bbb;background:#fff;color:#666}
+.subs li.done{color:#222}.subs li.done i{background:#1E7B34;border-color:#1E7B34;color:#fff}
+.subs li.cur{color:#000;font-weight:700}.subs li.cur i{background:#000;border-color:#000;color:#fff}
+.adv{margin:10px 0 0}.adv .btn{width:100%;text-align:left}.adv .note{margin:0 0 6px}
+.sp .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#000;color:#fff;font:700 10px 'Montserrat',sans-serif;letter-spacing:0;margin-left:2px}
+.sp[aria-selected=true] .cnt{background:#fff;color:#000}
 </style>
 <main class="wrap">
 
@@ -160,6 +169,7 @@ section[id]{scroll-margin-top:118px}
     <li><button class="sp" data-sp="salida"><i>3</i><b>Salida</b></button></li>
   </ol>
   <div class="instr"><div class="k" id="stepK"></div><div class="t" id="step"></div><div class="hh" id="stepH"></div></div>
+  <ol class="subs" id="subs"></ol>
   <div class="next" id="next" hidden></div>
   <div id="reasig" hidden style="margin:8px 0;padding:10px;border:1px solid #F0C36D;background:#FFF8E6;border-radius:8px"><div class="note" id="reasigT"></div><div class="chips" id="reasigChips" style="margin-top:8px"></div></div>
   <div class="opts" id="opts">
@@ -178,6 +188,7 @@ section[id]{scroll-margin-top:118px}
       <div class="btns" style="margin-top:8px"><button class="btn sm ghost" id="sinGuia" hidden>Este envío no lleva guía de paquetería externa</button></div></div>
     <input id="nota" class="mini" style="margin-top:0" placeholder="Observaciones (opcional)" autocomplete="off">
   </div>
+  <div class="adv" id="adv"></div>
   <div class="btns">
     <button class="btn sm" id="camBtn">Escanear con cámara</button>
     <button class="btn sm ghost" id="photoBtn">Foto del código</button>
@@ -195,6 +206,23 @@ section[id]{scroll-margin-top:118px}
   <div class="fb" id="fb" hidden></div>
   <p class="note" style="margin:10px 0 0">Un lector Bluetooth o USB funciona como teclado: escribe el código y manda Enter. La app marca cada escaneo con hora y con la persona que entró. Un paso no avanza si el anterior no se escaneó.</p>
 </section>
+<section class="card" id="curso">
+  <h2>Pendientes de hoy</h2>
+  <p class="note" style="margin:0 0 6px">Primero los más antiguos: atiende la lista de arriba hacia abajo.</p>
+  <h3 class="qh">Embarques en curso (<span id="pendN">0</span>)</h3>
+  <div class="row2" style="margin-top:0"><label class="note" for="ord">Ordenar por</label><div class="chips" id="ordC" style="margin-bottom:6px"></div><select id="ord" hidden style="padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)"><option value="edad">Más antiguos primero</option><option value="destino">Destino (tienda o cliente)</option><option value="tienda">Código de tienda</option><option value="medio">Paquetería externa o medio</option></select></div>
+  <div id="pend" class="queue"></div>
+</section>
+<section class="card" id="reg">
+  <h2>Registro</h2>
+  <div class="scroll"><table><thead><tr><th>Hora</th><th>Pedido</th><th>Guía</th><th>Medio</th><th>Estado</th><th>Operador</th><th>Método</th><th>Foto</th></tr></thead><tbody id="log"></tbody></table></div>
+  <div class="btns">
+    <button class="btn sm ghost" id="undo">Deshacer último</button>
+    <button class="btn sm" id="csv">Exportar CSV</button>
+  </div>
+  <div id="corr" style="margin-top:12px" hidden><h3 style="margin:0 0 6px;font:600 14px 'Montserrat',sans-serif;color:var(--navy,#0C2438)">Correcciones (Deshacer)</h3><div id="corrList" class="note"></div></div>
+  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" readonly></textarea><div class="btns"><button class="btn sm" id="csvCopy">Copiar</button></div></div>
+</section>
 
 <style>
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -211,18 +239,6 @@ th{font:700 11px 'Montserrat',sans-serif;color:var(--navytxt);text-transform:upp
 .pill.g{background:var(--okbg);color:var(--ok)}.pill.y{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--errbg);color:var(--err)}.pill.n{background:var(--line);color:var(--mut)}
 .scroll{overflow-x:auto}
 </style>
-<section class="card" id="kpi">
-  <h2>Indicadores (hoy)</h2>
-  <div class="kpis" id="kpis"></div>
-  <p class="note" id="kpiNote" style="margin:8px 0 0"></p>
-  <p class="note" id="areas" style="margin:6px 0 0"></p>
-  <h3 class="qh">Salidas de hoy por medio</h3>
-  <div class="dots" id="byMed" style="margin-bottom:6px"></div>
-  <div class="row2"><label class="note" for="umbral">Marcar pendientes con más de</label><input id="umbral" type="number" min="1" step="1"><span class="note">horas (umbral de ejemplo, no es meta)</span></div>
-  <h3 class="qh">Embarques en curso (<span id="pendN">0</span>)</h3>
-  <div class="row2" style="margin-top:0"><label class="note" for="ord">Ordenar por</label><div class="chips" id="ordC" style="margin-bottom:6px"></div><select id="ord" hidden style="padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)"><option value="edad">Más antiguos primero</option><option value="destino">Destino (tienda o cliente)</option><option value="tienda">Código de tienda</option><option value="medio">Paquetería externa o medio</option></select></div>
-  <div id="pend" class="queue"></div>
-</section>
 
 <section class="card" id="rep">
   <h2>Reportes y conexión</h2>
@@ -238,6 +254,15 @@ th{font:700 11px 'Montserrat',sans-serif;color:var(--navytxt);text-transform:upp
   <div class="chips" id="chipsErr" style="margin-top:8px"></div>
   <div class="btns"><button class="btn sm" id="errGo">Registrar error</button></div>
 </section>
+<section class="card" id="kpi">
+  <h2>Indicadores (hoy)</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="kpiNote" style="margin:8px 0 0"></p>
+  <p class="note" id="areas" style="margin:6px 0 0"></p>
+  <h3 class="qh">Salidas de hoy por medio</h3>
+  <div class="dots" id="byMed" style="margin-bottom:6px"></div>
+  <div class="row2"><label class="note" for="umbral">Marcar pendientes con más de</label><input id="umbral" type="number" min="1" step="1"><span class="note">horas (umbral de ejemplo, no es meta)</span></div>
+</section>
 
 <section class="card" id="meas-sec">
   <h2>¿Basta la cámara? Medición del escaneo</h2>
@@ -245,16 +270,6 @@ th{font:700 11px 'Montserrat',sans-serif;color:var(--navytxt);text-transform:upp
   <div class="scroll"><table><thead><tr><th>Método</th><th>Escaneos</th><th>Fallos</th><th>Bloqueados</th><th>Seg. entre escaneos</th></tr></thead><tbody id="meas"></tbody></table></div>
 </section>
 
-<section class="card" id="reg">
-  <h2>Registro</h2>
-  <div class="scroll"><table><thead><tr><th>Hora</th><th>Pedido</th><th>Guía</th><th>Medio</th><th>Estado</th><th>Operador</th><th>Método</th><th>Foto</th></tr></thead><tbody id="log"></tbody></table></div>
-  <div class="btns">
-    <button class="btn sm ghost" id="undo">Deshacer último</button>
-    <button class="btn sm" id="csv">Exportar CSV</button>
-  </div>
-  <div id="corr" style="margin-top:12px" hidden><h3 style="margin:0 0 6px;font:600 14px 'Montserrat',sans-serif;color:var(--navy,#0C2438)">Correcciones (Deshacer)</h3><div id="corrList" class="note"></div></div>
-  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" readonly></textarea><div class="btns"><button class="btn sm" id="csvCopy">Copiar</button></div></div>
-</section>
 
 <section class="card" id="pruebas">
   <h2>Pruebas</h2>
@@ -409,8 +424,28 @@ function render(){
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab,.sp'),function(b){b.setAttribute('aria-selected',(b.dataset.tab||b.dataset.sp)===tab?'true':'false')});
   var nx=$('next'); nx.textContent='';
-  if(nextSug){var b2=el('button',nextSug.t+' →','btn lima');b2.addEventListener('click',function(){if(nextSug.foto){$('evfile').click()}else{setTab(nextSug.tab,nextSug.pedido)}});nx.appendChild(b2);nx.hidden=false}else nx.hidden=true;
-  renderKpis(); renderReport(); renderMeas(); renderLog(); renderReasig(); $('umbral').value=S.umbral;
+  if(nextSug&&nextSug.foto){var b2=el('button',nextSug.t+' →','btn lima');b2.addEventListener('click',function(){if(nextSug.foto){$('evfile').click()}else{setTab(nextSug.tab,nextSug.pedido)}});nx.appendChild(b2);nx.hidden=false}else nx.hidden=true;
+  pasoInfo(); renderKpis(); renderReport(); renderMeas(); renderLog(); renderReasig(); $('umbral').value=S.umbral;
+}
+
+
+function pasoInfo(){
+  var O=orders(),sg=0,ls=0;Object.keys(O).forEach(function(k){var o=O[k];if(o.te&&!o.tg)sg++;if(o.tg&&!o.ts)ls++});
+  var cnt={guia:sg,salida:ls};
+  Array.prototype.forEach.call(document.querySelectorAll('.sp'),function(b){var n=cnt[b.dataset.sp],c=b.querySelector('.cnt');if(n==null)return;if(!c){c=document.createElement('span');c.className='cnt';b.appendChild(c)}c.textContent=n;c.hidden=!n;c.title=n+' por atender'});
+  var tO=norm($('tiendaO').value),tD=norm($('tiendaD').value),st;
+  if(tab==='empaque'){st=[['Elige de dónde viene y a dónde va',(S.origen!=='Tienda'||tO)&&(S.destino!=='Tienda'||tD)],['Escanea el pedido empacado',false]]}
+  else if(tab==='guia'){st=[['Elige la paquetería o el medio',!!S.medio],['Escanea el pedido',!!tmpPedido],['Escanea la guía pegada',false]]}
+  else{st=[['(Opcional) Elige quién recoge',!!S.medioSal],['Escanea la guía del paquete que sale',false]]}
+  var box=$('subs');box.textContent='';var cur=false;
+  st.forEach(function(x,i){var li=document.createElement('li'),ic=document.createElement('i'),t=document.createElement('span');
+    var cls=x[1]?'done':(!cur?'cur':'');if(!x[1]&&!cur)cur=true;li.className=cls;ic.textContent=x[1]?'✓':String(i+1);t.textContent=x[0];li.appendChild(ic);li.appendChild(t);box.appendChild(li)});
+  var adv=$('adv');adv.textContent='';
+  var ped=(tab==='empaque'&&nextSug&&nextSug.tab==='guia')?nextSug.pedido:null;var mk=function(msg,txt,to){var n=document.createElement('p');n.className='note';n.textContent=msg;adv.appendChild(n);var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=txt;b.addEventListener('click',function(){setTab(to,ped)});adv.appendChild(b)};
+  if(tab==='empaque'){if(sg)mk('Puedes empacar varios pedidos seguidos. Cuando termines:','Terminé de empacar · Ir al paso 2: Guía ('+sg+' por asignar) →','guia');}
+  else if(tab==='guia'){if(ls)mk('Cuando ya pegaste las guías que tocaban:','Ir al paso 3: Salida ('+ls+' listos para enviar) →','salida');mk('¿Faltan pedidos por empacar?','← Volver al paso 1: Empaque','empaque')}
+  else{mk('Terminaste la salida. Para el siguiente pedido:','← Volver al paso 1: Empaque','empaque')}
+  var rb=document.createElement('button');rb.type='button';rb.className='btn ghost';rb.textContent='Al terminar el día: ver el reporte →';rb.addEventListener('click',function(){var t=document.getElementById('rep');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});adv.appendChild(rb);
 }
 
 function renderKpis(){

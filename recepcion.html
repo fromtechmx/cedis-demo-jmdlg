@@ -7,7 +7,7 @@ window.lcMark=function(box,input){var t=lcTienda(input.value);Array.from(box.chi
 <script>window.FT4D={use:async function(n){if(n!=='downloads')return null;return{save:async function(o){var t=/\.json$/.test(o.filename)?'application/json':'text/csv';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:t+';charset=utf-8'}));a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},1000)}}}};</script>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recepción de mercancía · prototipo</title>
+<title>Recepción de mercancía · prototipo</title><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Prototipo para LC DESIGNS"><meta property="og:title" content="Prototipo para LC DESIGNS · Recepción de mercancía · prototipo"><meta property="og:description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D."><meta property="og:url" content="https://fromtechmx.github.io/cedis-demo-jmdlg/recepcion.html"><meta property="og:image" content="https://fromtechmx.github.io/cedis-demo-jmdlg/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arregla Finanzas · Prototipo para LC DESIGNS · Powered by FROM TECH 4D"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Prototipo del CEDIS con datos de demostración. Arregla Finanzas · Powered by FROM TECH 4D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--navy:#0C2438;--blue:#77B6D6;--bluesoft:#BBDAEA;--bg:#fff;--card:#fff;--ink:#2B2B2B;--mut:#6B6B6B;--line:#E5E5E5;--ok:#1E7B34;--okbg:#E3F4E7;--warn:#8A5A00;--warnbg:#FFF1D6;--err:#B3261E;--errbg:#FBE4E2;--navytxt:#0C2438}
@@ -124,9 +124,16 @@ input.mini,input,textarea{border-radius:4px}
 .c .b,a.c .b{background:#000!important;color:#fff!important;border-radius:4px}
 header{background:#000!important;border-bottom:1px solid #000!important}
 .pk .chip{padding:9px 12px}
+</style><style id="lcguide">.subs{list-style:none;margin:0 0 12px;padding:10px 12px;border:1px solid #E3E3E3;border-radius:6px;display:grid;gap:6px;background:#fafafa}
+.subs li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#666}
+.subs li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px 'Montserrat',sans-serif;font-style:normal;border:1px solid #bbb;background:#fff;color:#666}
+.subs li.done{color:#222}.subs li.done i{background:#1E7B34;border-color:#1E7B34;color:#fff}
+.subs li.cur{color:#000;font-weight:700}.subs li.cur i{background:#000;border-color:#000;color:#fff}
+.adv{margin:0 0 12px;display:grid;gap:8px}.adv .btn{width:100%;text-align:left}
+.lcflash{box-shadow:0 0 0 4px rgba(0,0,0,.35)!important;border-radius:6px;transition:box-shadow .3s}
 </style></head>
 <body>
-<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="jose-manuel-de-leon.png" alt="José Manuel de León Gutiérrez Business Consulting" style="height:30px"><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
+<div class="cobar"><a href="index.html">‹ Índice</a><span class="cologos"><img src="arregla-finanzas.png" alt="Arregla Finanzas.com" style="height:30px;background:#fff;border-radius:3px;padding:1px 3px"><span style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.85">Powered by</span><img src="from-tech-4d.png" alt="FROM TECH 4D" style="height:26px"></span></div>
 <style>.cobar{background:#1F3A5F;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:3px solid #A8CC00}.cobar a{color:#fff;font:600 12px Montserrat,Arial,sans-serif;text-decoration:none;white-space:nowrap}.cologos{display:flex;align-items:center;gap:14px;min-width:0}.cologos img{display:block;width:auto;max-width:48vw}</style>
 
 <header class="top">
@@ -140,9 +147,9 @@ header{background:#000!important;border-bottom:1px solid #000!important}
     <button class="tab" role="tab" data-tab="acta" aria-selected="false">2 · Diferencias y acta</button>
     <span class="sep"></span>
     <button data-go="zonas">Zonas</button>
-    <button data-go="kpi">Indicadores</button>
-    <button data-go="rep">Reportes</button>
     <button data-go="reg">Registro</button>
+    <button data-go="rep">Reportes</button>
+    <button data-go="kpi">Indicadores</button>
     <button data-go="pruebas">Pruebas</button>
   </div></nav>
 </header>
@@ -187,6 +194,8 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
   <div class="sbar"><span class="ol" style="margin:0">Recepción</span><div class="chips" id="chipsR"></div></div>
   <ol class="steps" id="steps"></ol>
   <div class="instr"><div class="k" id="iK"></div><div class="t" id="iT"></div><div class="hh" id="iH"></div></div>
+  <ol class="subs" id="subs"></ol>
+  <div class="adv" id="adv"></div>
   <div id="fb" class="fb" hidden></div>
   <div class="btns" style="margin-top:0"><button class="btn sm ghost" id="camBtn" type="button">Cámara</button><button class="btn sm ghost" id="photoBtn" type="button">Foto del código</button></div>
   <input type="file" id="photo" accept="image/*" capture="environment" hidden>
@@ -264,21 +273,6 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
   <div class="zn" id="znBox"></div>
   <p class="note" style="margin:8px 0 0">Las cinco zonas son las de la minuta. Qué etapa corresponde a cada zona es una propuesta por validar con LC Designs.</p>
 </section>
-<section class="card" id="kpi">
-  <h2>Indicadores de recepción</h2>
-  <div class="tiles" id="tiles"></div>
-  <div class="qh">Tiempo por etapa</div>
-  <div style="overflow-x:auto"><table class="t" id="tbE"></table></div>
-  <div class="qh">Por recepción</div>
-  <div style="overflow-x:auto"><table class="t" id="tbR"></table></div>
-  <p class="note" style="margin:8px 0 0">Metas de la minuta del Punto 2: exactitud ≥ 98% y recepciones a tiempo ≥ 90%. Las demás se miden primero y de ahí se fijan. «A tiempo» usa una tolerancia de 60 minutos que se supuso para el prototipo. La exactitud cuenta solo las cajas verificadas y no incluye las piezas de cajas que no llegaron, porque la guía aún no se captura por caja. Una caja con color equivocado o daño no suma piezas conformes: definición por validar.</p>
-</section>
-<section class="card" id="rep">
-  <h2>Reporte</h2>
-  <pre class="rep" id="repTxt"></pre>
-  <div class="btns"><button class="btn sm" id="repCopy" type="button">Copiar reporte</button><button class="btn sm ghost" id="csv" type="button">Exportar CSV</button></div>
-  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px"></textarea><div class="btns"><button class="btn sm" id="csvCopy" type="button">Copiar CSV</button></div></div>
-</section>
 <section class="card" id="reg">
   <h2>Registro</h2>
   <div id="regList" class="queue"></div>
@@ -287,6 +281,21 @@ pre.rep{white-space:pre-wrap;font:12px/1.45 monospace;background:var(--card);bor
   <div class="btns"><button class="btn sm" id="bkGet" type="button">Descargar respaldo</button><button class="btn sm ghost" id="bkPut" type="button">Restaurar respaldo</button></div>
   <div id="bkBox" hidden style="margin-top:10px"><textarea id="bkText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px" aria-label="Texto del respaldo"></textarea><div class="btns"><button class="btn sm" id="bkApply" type="button">Restaurar (solo agrega lo que falta)</button></div></div>
   <div id="corr" style="margin-top:12px" hidden><h3 style="margin:0 0 6px;font:600 14px 'Montserrat',sans-serif;color:var(--navytxt)">Correcciones con Deshacer</h3><div id="corrL" class="note"></div></div>
+</section>
+<section class="card" id="rep">
+  <h2>Reporte</h2>
+  <pre class="rep" id="repTxt"></pre>
+  <div class="btns"><button class="btn sm" id="repCopy" type="button">Copiar reporte</button><button class="btn sm ghost" id="csv" type="button">Exportar CSV</button></div>
+  <div id="csvBox" hidden style="margin-top:10px"><textarea id="csvText" rows="5" style="width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px"></textarea><div class="btns"><button class="btn sm" id="csvCopy" type="button">Copiar CSV</button></div></div>
+</section>
+<section class="card" id="kpi">
+  <h2>Indicadores de recepción</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="qh">Tiempo por etapa</div>
+  <div style="overflow-x:auto"><table class="t" id="tbE"></table></div>
+  <div class="qh">Por recepción</div>
+  <div style="overflow-x:auto"><table class="t" id="tbR"></table></div>
+  <p class="note" style="margin:8px 0 0">Metas de la minuta del Punto 2: exactitud ≥ 98% y recepciones a tiempo ≥ 90%. Las demás se miden primero y de ahí se fijan. «A tiempo» usa una tolerancia de 60 minutos que se supuso para el prototipo. La exactitud cuenta solo las cajas verificadas y no incluye las piezas de cajas que no llegaron, porque la guía aún no se captura por caja. Una caja con color equivocado o daño no suma piezas conformes: definición por validar.</p>
 </section>
 <section class="card" id="pruebas">
   <h2>Pruebas</h2>
@@ -545,6 +554,28 @@ $('reclCopy').addEventListener('click',async function(){try{await navigator.clip
 function chipSet(box,list,curv,onPick){box.textContent='';list.forEach(function(m){var b=el('button',m,'chip');b.type='button';b.setAttribute('aria-pressed',m===curv?'true':'false');b.addEventListener('click',function(){onPick(m)});box.appendChild(b)})}
 function phase(r){if(!r||!r.arribo)return 0;if(!r.conFin)return 1;if(!r.verFin)return 2;if(!r.ingreso)return 3;if(!r.listo)return 4;return 5}
 function openRecs(){return recs().filter(function(r){return !r.listo})}
+function lcGo(t){if(typeof t==='string')t=document.querySelector(t);if(!t)return;try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}if(t.focus&&!t.disabled&&/^(INPUT|BUTTON|TEXTAREA|SELECT)$/.test(t.tagName)){try{t.focus({preventScroll:true})}catch(e){}}t.classList.add('lcflash');setTimeout(function(){t.classList.remove('lcflash')},1800)}
+function lcGuide(items,tgts,foot){var box=$('subs');box.textContent='';var cur=-1;
+  items.forEach(function(x,i){var li=document.createElement('li'),ic=document.createElement('i'),t=document.createElement('span');var c=x[1]?'done':(cur<0?'cur':'');if(!x[1]&&cur<0)cur=i;li.className=c;ic.textContent=x[1]?'✓':String(i+1);t.textContent=x[0];li.appendChild(ic);li.appendChild(t);box.appendChild(li)});
+  var adv=$('adv');adv.textContent='';
+  if(cur>=0&&tgts[cur]){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Siguiente: '+items[cur][0].replace(/^\(Opcional\)\s*/,'')+' →';b.addEventListener('click',function(){var g=tgts[cur];if(typeof g==='function')g();else lcGo(g)});adv.appendChild(b)}
+  (foot||[]).forEach(function(f){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=f[0];b.addEventListener('click',f[1]);adv.appendChild(b)})}
+function guia(){var r=cur(),ph=phase(r),it,tg,rep=[['Reporte del día (al terminar) →',function(){lcGo('#rep')}]];
+  if(!r){var dev=(typeof via!=='undefined'&&via==='Devolución de tienda'),g=$('rGuia').value.trim(),nc=parseInt($('rCajas').value,10)>0;
+    it=[['Elige la vía de entrada',true]];tg=['#chipsVia'];
+    if(dev){it.push(['Elige el motivo de la devolución',!!motSel]);tg.push('#chipsMot')}
+    it.push(['Escanea o escribe el contenedor o pedido',!!$('rId').value.trim()]);tg.push('#rId');
+    it.push([dev?'Elige la tienda de origen':'Anota el proveedor',!!$('rOri').value.trim()]);tg.push(dev?'#pkR':'#rOri');
+    it.push([dev?'Anota las cajas según la guía':'Anota la guía y las cajas según la guía',(dev||!!g)&&nc]);tg.push((!dev&&!g)?'#rGuia':'#rCajas');
+    it.push(['Da de alta la recepción',false]);tg.push('#rAlta')}
+  else if(ph===0){var cs=document.querySelectorAll('#chk0 input');var allc=cs.length>0&&Array.prototype.every.call(cs,function(c){return c.checked});it=[['Marca la lista previa del área',allc],['Registra el arribo del contenedor',false]];tg=['#chk0','#goArr']}
+  else if(ph===1){var n=r.cn.length,N=r.cajasGuia||0;it=[['Inicia la descarga y el conteo',!!r.desc],['Escanea cada caja ('+n+' de '+N+')',!!r.desc&&N>0&&n>=N],['Cierra el conteo de bultos',false]];tg=['#goDesc','#scan','#closeCont']}
+  else if(ph===2){var nv=cajasVer(r).length,mn=minVer(r);it=[['Verifica el contenido de las cajas ('+nv+' de mínimo '+mn+')',nv>=mn],['Cierra la verificación y firma el acta',false]];tg=[vSel?'#vSave':'#verList','#closeVer']}
+  else if(ph===3){it=[['Verificación cerrada',true],['Registra el ingreso al sistema',false]];tg=['','#goIng']}
+  else if(ph===4){it=[['Anota la ubicación (opcional)',!!$('ubic').value.trim()],['Marca listo para venta',false]];tg=['#ubic','#goListo']}
+  else{it=[['Recepción terminada',true],['Revisa el acta y, si hay diferencias, prepara el reclamo',tab==='acta']];tg=['',function(){tab='acta';render();window.scrollTo({top:0,behavior:'smooth'})}];rep.unshift(['Empezar otra recepción →',function(){recSel=null;tab='flujo';render()}])}
+  lcGuide(it,tg,rep)}
+document.addEventListener('input',function(){try{guia()}catch(e){}});document.addEventListener('change',function(){try{guia()}catch(e){}});
 function render(){
   var all=recs(),r=cur();
   if(recSel&&!r){recSel=null}
@@ -564,7 +595,7 @@ function render(){
   $('iK').textContent=k;$('iT').textContent=t;$('iH').textContent=h;
   $('pNew').hidden=!(tab==='flujo'&&!r);$('pFlow').hidden=!(tab==='flujo'&&r);$('pActa').hidden=(tab!=='acta');
   if(tab==='flujo'){if(!r)renderNew();else renderFlow(r,ph)}else renderActa(r);
-  renderZonas();renderKpis();renderRep();renderLog();showUser();bkInfo();
+  renderZonas();guia();renderKpis();renderRep();renderLog();showUser();bkInfo();
 }
 function renderNew(){
   chipSet($('chipsVia'),VIAS,via,function(m){via=m;render()});
